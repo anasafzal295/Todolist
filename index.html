@@ -1,0 +1,59 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Todo List</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-blue-600 flex justify-center items-center min-h-screen">
+
+    <div class="h-auto w-[320px] bg-white rounded-2xl p-5 mt-10">
+        <p class="text-[25px] font-medium text-center mb-4">Todo List</p>
+        <div class="flex mb-4">
+            <input id="input" class="border-2 h-[40px] flex-1 pl-2 rounded-l-lg outline-none" type="text" placeholder="Add a task">
+            <button id="add" class="h-[40px] w-[90px] bg-blue-600 text-white rounded-r-lg">Add</button>
+        </div>
+        <ul id="list" class="space-y-2"></ul>
+    </div>
+
+    <script>
+        let input = document.getElementById('input');
+        let list = document.getElementById('list');
+        let addBtn = document.getElementById('add');
+        let tasks = [];
+
+        // Add Task
+        addBtn.addEventListener('click', () => {
+            let text = input.value.trim();
+            if (!text) return;
+            tasks.push(text);
+            input.value = '';
+            renderTasks();
+        });
+
+        // Delete Task
+        function deleteTask(index) {
+            tasks.splice(index, 1);
+            renderTasks();
+        }
+
+        // Render Tasks
+        function renderTasks() {
+            list.innerHTML = '';
+            tasks.forEach((task, i) => {
+                let li = document.createElement('li');
+                li.className = 'flex justify-between items-center bg-gray-50 p-3 rounded-lg border';
+                li.innerHTML = `
+                    <span>${task}</span>
+                    <button class='text-sm px-3 py-1 rounded bg-red-500 text-white hover:bg-red-600'>Delete</button>
+                `;
+                li.querySelector('button').addEventListener('click', () => deleteTask(i));
+                list.appendChild(li);
+            });
+        }
+    </script>
+
+</body>
+</html>
